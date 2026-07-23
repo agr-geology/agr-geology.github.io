@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Applied Gravity Research uses precision gravity data to reveal the structures and systems beneath the Earth's surface."
+    />
+    <meta name="theme-color" content="#090b0a" />
+    <title>Applied Gravity Research</title>
+    <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <script src="data/newberry-data.js?v=5" defer></script>
+    <script src="density-tile.js?v=5" defer></script>
+  </head>
+  <body>
+    <main class="hero">
+      <!--
+        VIDEO PLACEHOLDER
+        When the hero film is ready, add a source to the video element below:
+        <source src="assets/hero.mp4" type="video/mp4" />
+      -->
+      <video
+        class="hero__video"
+        aria-hidden="true"
+        autoplay
+        muted
+        loop
+        playsinline
+      ></video>
+
+      <section class="inversion-widget" aria-label="Interactive synthetic density inversion">
+        <canvas
+          id="density-tile"
+          class="inversion-widget__canvas"
+          role="img"
+          aria-label="A rotatable synthetic three-dimensional voxel density model beneath the terrain of Newberry Volcano."
+        >
+          Interactive synthetic three-dimensional voxel model of Newberry Volcano.
+        </canvas>
+
+        <div class="inversion-widget__heading">
+          <a
+            class="inversion-widget__title"
+            href="https://doi.org/10.15121/1405035"
+            aria-label="Newberry Volcano gravity-density model source"
+          >Newberry Volcano / Oregon</a>
+        </div>
+
+        <div class="inversion-widget__hint" aria-hidden="true">
+          Drag to rotate&nbsp;&nbsp;/&nbsp;&nbsp;Scroll to scale
+        </div>
+
+        <div class="inversion-widget__legend" aria-hidden="true">
+          <span>−0.24</span>
+          <span class="inversion-widget__legend-bar"></span>
+          <span>+0.24 g/cm³</span>
+        </div>
+
+        <div id="inversion-detail" class="inversion-widget__detail" aria-live="polite">
+          204,672 / 881,664 voxels rendered
+        </div>
+
+        <div class="inversion-widget__controls">
+          <label for="depth-control">
+            <span>Cutaway depth</span>
+            <output id="depth-value" for="depth-control">1.0 km</output>
+          </label>
+          <input
+            id="depth-control"
+            type="range"
+            min="500"
+            max="4200"
+            value="1000"
+            step="100"
+          />
+
+          <label for="threshold-control">
+            <span>Anomaly emphasis</span>
+            <output id="threshold-value" for="threshold-control">0.05 g/cm³</output>
+          </label>
+          <input
+            id="threshold-control"
+            type="range"
+            min="3"
+            max="22"
+            value="5"
+            step="1"
+          />
+        </div>
+      </section>
+
+      <div class="hero__wash" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__grain" aria-hidden="true"></div>
+
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Applied Gravity Research, home">
+          <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="16.5" />
+            <circle cx="18" cy="18" r="10" />
+            <path d="M18 1.5v33M1.5 18h33" />
+            <circle class="brand__core" cx="18" cy="18" r="2.5" />
+          </svg>
+          <span class="brand__name">Applied Gravity<br />Research</span>
+        </a>
+
+      </header>
+
+      <section class="hero__content" aria-labelledby="hero-title">
+        <h1 id="hero-title">See beneath<br />the surface.</h1>
+        <p class="hero__lede">
+          Precision gravity data, transformed into a clearer understanding of the
+          structures and systems shaping our world.
+        </p>
+      </section>
+
+      <div class="hero__corner">
+        AGR - BOZEMAN, MT // CAMBRIDGE, MA
+      </div>
+    </main>
+  </body>
+</html>
