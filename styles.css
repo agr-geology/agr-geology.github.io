@@ -269,16 +269,9 @@ a {
 }
 
 .brand__mark {
-  width: 2rem;
-  height: 2rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 0.8;
-}
-
-.brand__mark .brand__core {
-  fill: var(--accent);
-  stroke: none;
+  width: 3rem;
+  height: auto;
+  fill: currentColor;
 }
 
 .brand__name {
@@ -341,8 +334,7 @@ h1 {
   }
 
   .brand__mark {
-    width: 1.8rem;
-    height: 1.8rem;
+    width: 2.7rem;
   }
 
   .hero__content {
