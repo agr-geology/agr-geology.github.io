@@ -16,6 +16,7 @@
   --density-plane: rgba(175, 255, 201, 0.04);
   --density-text: rgba(232, 237, 227, 0.52);
   --gutter: clamp(1.25rem, 4vw, 4.75rem);
+  --header: 7.25rem;
 }
 
 * {
@@ -67,10 +68,12 @@ a {
 .inversion-widget {
   position: absolute;
   z-index: 0;
-  top: 12%;
+  top: var(--header);
   right: 1.25%;
   bottom: 8%;
   left: 42%;
+  /* From the widget's edge to the page margin, where the header line ends. */
+  --edge: calc(var(--gutter) - 1.25vw);
   pointer-events: none;
 }
 
@@ -121,12 +124,12 @@ a {
 
 .inversion-widget__hint {
   top: 1rem;
-  right: 1rem;
+  right: var(--edge);
   color: rgba(232, 237, 227, 0.38);
 }
 
 .inversion-widget__legend {
-  right: 1rem;
+  right: var(--edge);
   bottom: 7.7rem;
   display: grid;
   grid-template-columns: auto minmax(5rem, 8rem) auto;
@@ -152,9 +155,9 @@ a {
 }
 
 .inversion-widget__controls {
-  right: 1rem;
+  right: var(--edge);
   bottom: 1rem;
-  width: min(20rem, calc(100% - 2rem));
+  width: min(21rem - var(--edge), 100% - 2rem);
   color: var(--muted);
   pointer-events: auto;
 }
@@ -257,7 +260,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 7.25rem;
+  min-height: var(--header);
   border-bottom: 1px solid var(--line);
 }
 
@@ -328,9 +331,25 @@ h1 {
   color: rgba(232, 237, 227, 0.38);
 }
 
+/* Narrower than this, these two run into the labels beside them. */
+@media (max-width: 960px) {
+  .inversion-widget__hint,
+  .inversion-widget__detail {
+    display: none;
+  }
+}
+
+/* In a short window the headline reaches up to the line, so the labels move above it. */
+@media (min-width: 761px) and (max-height: 640px) {
+  .inversion-widget__heading,
+  .inversion-widget__hint {
+    top: -2rem;
+  }
+}
+
 @media (max-width: 760px) {
-  .site-header {
-    min-height: 5.8rem;
+  :root {
+    --header: 5.8rem;
   }
 
   .brand__mark {
@@ -368,16 +387,9 @@ h1 {
   }
 
   .inversion-widget__heading {
-    top: 2rem;
+    top: auto;
+    bottom: -1rem;
     left: calc(7% + var(--gutter));
-  }
-
-  .inversion-widget__hint {
-    display: none;
-  }
-
-  .inversion-widget__detail {
-    display: none;
   }
 
   .inversion-widget__legend,
